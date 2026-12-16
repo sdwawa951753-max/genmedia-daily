@@ -1,0 +1,61 @@
+name: Daily GenMedia edition
+
+on:
+  schedule:
+    - cron: "0 16 * * 1-5"   # 16:00 UTC = 8:00 AM PST / 9:00 AM PDT
+  workflow_dispatch: {}      # "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: genmedia
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Generate today's edition
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/generate.py
+
+      - name: Commit new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "genmedia-bot"
+          git config user.email "genmedia-bot@users.noreply.github.com"
+          git add site/editions.json reports
+          git diff --cached --quiet || git commit -m "Edition $(date -u +%F)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

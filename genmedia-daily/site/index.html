@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US GenMedia Daily</title>
+<meta name="claude:search" content="A daily news brief tracking US generative media: new AI labs, researcher moves, funding rounds, and video, 3D, world-model and audio model releases from the past 48 hours. Each edition is a dated page with sources and confidence tags. Also called an AI research radar or generative AI newsletter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column, edition picker on top, three sections, tables scroll inside their own box. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#14181f; --muted:#5a6573; --line:#dce1e8;
+  --accent:#1b4fd6; --accent-soft:#e6edfd;
+  --ok:#1a7f4b; --warn:#a15c00; --bad:#b3261e;
+  --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141b; --surface:#171d26; --ink:#e8ecf2; --muted:#9aa5b4; --line:#2a3340;
+    --accent:#7ea2ff; --accent-soft:#1d2a47; --ok:#52c98a; --warn:#e0a24a; --bad:#ff8a80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171d26; --ink:#e8ecf2; --muted:#9aa5b4; --line:#2a3340;
+  --accent:#7ea2ff; --accent-soft:#1d2a47; --ok:#52c98a; --warn:#e0a24a; --bad:#ff8a80; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font:600 34px/1.1 var(--display);margin:0;text-wrap:balance}
+.kicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.editions{display:flex;gap:8px;flex-wrap:wrap}
+.editions button{font:500 13px var(--mono);padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.editions button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 4px;font:400 13px var(--mono);color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile b{display:block;font:600 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+h2{font:600 22px/1.2 var(--display);margin:36px 0 12px;text-wrap:balance}
+.item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin:0 0 10px}
+.item h3{font:600 16px/1.35 var(--body);margin:0 0 4px}
+.item p{margin:0 0 6px;font-size:15px}
+.item .why{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.pill{font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.pill.primary{color:var(--ok)} .pill.secondary{color:var(--warn)} .pill.unverified{color:var(--bad)}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.mod{font:500 12px var(--mono);white-space:nowrap}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:28px}
+.note b{display:block;margin-bottom:2px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:480px){h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Video · 3D and world models · Audio · Creative tools</div>
+      <h1>US GenMedia Daily</h1>
+    </div>
+    <nav class="editions" id="editions" aria-label="Editions"></nav>
+  </header>
+  <main id="edition"></main>
+  <footer>Each edition covers the 48 hours before its date. Items older than 48 hours are left out. "Primary" means the original announcement or paper was seen. "Secondary" means only a report about it was seen. "Unverified" means a single low-quality source.</footer>
+</div>
+
+<script>
+let EDITIONS = {};
+
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})) { if (k==="class") n.className=v; else n.setAttribute(k,v); }
+  for (const c of kids) n.append(c && c.nodeType ? c : document.createTextNode(c ?? ""));
+  return n;
+};
+const link = (txt, href) => el("a", {href, rel:"noopener"}, txt);
+
+function card(i){
+  const tags = el("div",{class:"tags"}, el("span",{class:"pill "+i.conf}, i.conf));
+  i.links.forEach(([t,h]) => tags.append(link(t,h)));
+  return el("div",{class:"item"}, el("h3",{},i.t), el("p",{},i.d), el("p",{class:"why"},i.why), tags);
+}
+
+function render(id){
+  const e = EDITIONS[id] || EDITIONS[Object.keys(EDITIONS).sort().pop()];
+  const key = Object.keys(EDITIONS).find(k => EDITIONS[k]===e);
+  const nav = document.getElementById("editions"); nav.replaceChildren();
+  Object.keys(EDITIONS).sort().reverse().forEach(k => {
+    const b = el("button",{type:"button","aria-current":String(k===key)}, EDITIONS[k].label);
+    b.onclick = () => { location.hash = k; };
+    nav.append(b);
+  });
+  const m = document.getElementById("edition"); m.replaceChildren();
+  m.append(el("div",{class:"meta"}, el("span",{},"Edition "+e.label), el("span",{},"Window "+e.window)));
+  const sum = el("div",{class:"summary"});
+  [[e.talent.length,"Talent moves"],[e.models.length,"Models and papers"],[e.funding.length,"Funding signals"]].map(([n,l])=>[String(n),l]).forEach(([n,l]) => sum.append(el("div",{class:"tile"}, el("b",{},n), el("span",{},l))));
+  m.append(sum);
+
+  m.append(el("h2",{},"Top lab and talent moves"));
+  e.talent.forEach(i => m.append(card(i)));
+  const wt = el("table",{}, el("thead",{}, el("tr",{}, el("th",{},"Watchlist"), el("th",{},"Status in last 48h"))), el("tbody",{}));
+  e.watch.forEach(([a,b]) => wt.tBodies[0].append(el("tr",{}, el("td",{},a), el("td",{},b))));
+  m.append(el("div",{class:"tablebox"}, wt));
+
+  m.append(el("h2",{},"New models and papers"));
+  const mt = el("table",{}, el("thead",{}, el("tr",{}, ...["Name","Org","Modality","Key claim"].map(h => el("th",{},h)))), el("tbody",{}));
+  e.models.forEach(x => mt.tBodies[0].append(el("tr",{}, el("td",{}, link(x.name,x.url)), el("td",{},x.org), el("td",{class:"mod"},x.modality), el("td",{},x.claim))));
+  m.append(el("div",{class:"tablebox"}, mt));
+
+  m.append(el("h2",{},"Stealth and funding signals"));
+  e.funding.forEach(i => m.append(card(i)));
+  m.append(el("div",{class:"item"}, el("h3",{},"VC job boards"), el("p",{},e.stealth)));
+
+  m.append(el("div",{class:"note"}, el("b",{},"Coverage notes"), e.caveat));
+}
+const route = () => render(location.hash.slice(1));
+window.addEventListener("hashchange", route);
+fetch("editions.json", {cache:"no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { EDITIONS = d.editions; route(); })
+  .catch(() => { document.getElementById("edition").textContent = "Could not load editions.json."; });
+</script>
+</body>
+</html>

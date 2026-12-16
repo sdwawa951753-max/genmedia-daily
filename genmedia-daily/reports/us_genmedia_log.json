@@ -1,0 +1,22 @@
+[
+  {"name": "Luma AI $900M round (Humain-led, world models)", "url": "https://www.akm.ru/eng/news/american-ai-startup-luma-ai-has-raised-900-million-in-a-funding-round/", "date": "2026-12-16", "category": "funding"},
+  {"name": "Genmo Mochi 2 (45B world model)", "url": "https://www.launchvideo.com/directory/genmo", "date": "2026-12-14", "category": "model-drop"},
+  {"name": "Genmo founders join Amazon FAR", "url": "https://opentools.ai/news/genmo-mochi-2-world-model-robots-zero-shot-team-joins-amazon-far", "date": "2026-12-15", "category": "talent-move"},
+  {"name": "Fei-Fei Li essay: AI must remain open science", "url": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must", "date": "2026-12-15", "category": "kol-post"},
+  {"name": "Lumier $4.6M seed (layered AI video)", "url": "https://dealroom.co/news/181701-lumier-launches-with-4-6m-seed-for-layered-ai-video-editing/", "date": "2026-12-14", "category": "funding"},
+  {"name": "Meridian Lightyear Orca world model, 100M yuan seed", "url": "https://robottoday.com/industry-briefing/meridian-lightyear-raises-100-million-yuan-seed-round-for-video-trained-orca-world-model/20455", "date": "2026-12-14", "category": "funding"},
+  {"name": "Melius $20M Series A (CRV) + $5M seed (General Catalyst)", "url": "https://techynews.lat/article/ex-ramp-engineers-secure-20m-for-creative-ai-platform-melius-AC6Qa6", "date": "2026-12-16", "category": "funding"},
+  {"name": "uRun x LTX-2.5 steerable real-time video", "url": "https://www.prnewswire.com/news-releases/urun-and-ltx-launch-steerable-real-time-video-generation-302968125.html", "date": "2026-12-15", "category": "model-drop"},
+  {"name": "Immens AI game engine initial investment", "url": "https://newswire.games/2026/12/14/immens-ai-game-engine-funding/", "date": "2026-12-14", "category": "funding"},
+  {"name": "Surround: 360-degree video generation (Meta Reality Labs/CMU)", "url": "https://arxiv.org/abs/2612.22924", "date": "2026-12-14", "category": "paper"},
+  {"name": "HiDream Video (O1-Video, A1)", "url": "https://arxiv.org/abs/2612.22396v1", "date": "2026-12-14", "category": "paper"},
+  {"name": "GenMap: video diffusion priors for 3D reconstruction", "url": "https://arxiv.org/abs/2612.22925", "date": "2026-12-14", "category": "paper"},
+  {"name": "SEE-Attn for MiniMax-H3 video generation", "url": "https://arxiv.org/abs/2612.22110", "date": "2026-12-14", "category": "paper"},
+  {"name": "State-space memory for video world models", "url": "https://arxiv.org/abs/2612.21326", "date": "2026-12-14", "category": "paper"},
+  {"name": "RH-H3 Infinite real-time audiovisual generation (33B DiT)", "url": "https://arxiv.org/abs/2612.24571", "date": "2026-12-16", "category": "paper"},
+  {"name": "Small Enough for One Core: 4.6M-param multilingual TTS", "url": "https://arxiv.org/abs/2612.24460", "date": "2026-12-16", "category": "paper"},
+  {"name": "Gradium Phonon small open TTS models", "url": "https://huggingface.co/blog/phonon-small", "date": "2026-12-15", "category": "model-drop"},
+  {"name": "Swan 1.2 TTS (myjellylabs)", "url": "https://neyrolearn.cloud/en/news/myjellylabs--swan-1-2/", "date": "2026-12-14", "category": "model-drop"},
+  {"name": "Neume Singer Flash singing voice model", "url": "https://www.airadar.tv/ai-radar/oss/zz-oss-2026-12-15-3", "date": "2026-12-15", "category": "model-drop"},
+  {"name": "Diffusers.js local browser generation", "url": "https://huggingface.co/blog/diffusersjs", "date": "2026-12-15", "category": "tooling"}
+]

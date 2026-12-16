@@ -1,0 +1,222 @@
+{
+ "editions": {
+  "2026-12-16": {
+   "label": "Dec 16, 2026",
+   "window": "Dec 14 – Dec 16, 2026",
+   "talent": [
+    {
+     "t": "Genmo founders join Amazon FAR",
+     "d": "Paras Jain and Ajay Jain said they and several teammates joined Amazon Frontier AI and Robotics, hours after Genmo released Mochi 2. Terms and Genmo's future are undisclosed.",
+     "why": "Another open video-model lab's team moves into a big-tech robotics group.",
+     "conf": "secondary",
+     "links": [
+      [
+       "OpenTools",
+       "https://opentools.ai/news/genmo-mochi-2-world-model-robots-zero-shot-team-joins-amazon-far"
+      ],
+      [
+       "LaunchVideo",
+       "https://www.launchvideo.com/directory/genmo"
+      ]
+     ]
+    },
+    {
+     "t": "Fei-Fei Li argues AI must stay open science",
+     "d": "Her Dec 15 essay \"Could You Patent the Sun?\" calls for tiered access to frontier models and a public lane for researchers outside the big labs.",
+     "why": "Position from the World Labs co-founder as open-model policy debates heat up.",
+     "conf": "primary",
+     "links": [
+      [
+       "Essay",
+       "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must"
+      ],
+      [
+       "X post",
+       "https://x.com/drfeifei/status/2132907169934942436"
+      ]
+     ]
+    }
+   ],
+   "watch": [
+    [
+     "@natfriedman, @danielgross",
+     "No indexed posts in the last 48h."
+    ],
+    [
+     "@eladgil, @saranormous, @venturetwins, @bilawalsidhu, @c_valenzuelab",
+     "No indexed x.com posts in the last 48h. Only mirror copies appeared, which are excluded."
+    ],
+    [
+     "@omooretweets, @jcjohnss",
+     "No indexed posts in the last 48h."
+    ],
+    [
+     "Katie Schwartz (LinkedIn)",
+     "No indexed posts in the last 48h. Latest indexed post is Dec 12."
+    ],
+    [
+     "Justine Moore, Olivia Moore, Bilawal Sidhu, Jeremiah Owyang (LinkedIn)",
+     "No indexed posts in the last 48h."
+    ]
+   ],
+   "models": [
+    {
+     "name": "Mochi 2",
+     "org": "Genmo",
+     "modality": "Video / world model",
+     "claim": "45B sparse MoE trained on next-frame prediction across 70+ embodiments. Controls arms and a humanoid zero-shot. The #1 WorldJudge ranking is Genmo's own benchmark.",
+     "url": "https://www.launchvideo.com/directory/genmo"
+    },
+    {
+     "name": "LTX-2.5 on uRun",
+     "org": "LTX / uRun",
+     "modality": "Video",
+     "claim": "Open-weights model streamed in real time at 540p and up to 24 fps, steerable with new prompts mid-generation.",
+     "url": "https://www.prnewswire.com/news-releases/urun-and-ltx-launch-steerable-real-time-video-generation-302968125.html"
+    },
+    {
+     "name": "Surround",
+     "org": "Meta Reality Labs, CMU",
+     "modality": "Video / 3D",
+     "claim": "Camera-controllable 360° video from sparse views, distilled to stream at up to 6.8 fps.",
+     "url": "https://arxiv.org/abs/2612.22924"
+    },
+    {
+     "name": "HiDream Video",
+     "org": "HiDream.ai",
+     "modality": "Video",
+     "claim": "O1-Video claims #1 on VBench (89.74). A1 is an agentic world model. Releases API World Bench.",
+     "url": "https://arxiv.org/abs/2612.22396v1"
+    },
+    {
+     "name": "GenMap",
+     "org": "CMU",
+     "modality": "3D",
+     "claim": "Video diffusion backbones scale feed-forward 3D reconstruction better than DINO. The 14B model leads MapAnything's benchmark.",
+     "url": "https://arxiv.org/abs/2612.22925"
+    },
+    {
+     "name": "SEE-Attn",
+     "org": "Academic",
+     "modality": "Video",
+     "claim": "Linear plus sparse attention for MiniMax-H3 using only standard ops. Lowest block latency on A100 and Ascend.",
+     "url": "https://arxiv.org/abs/2612.22110"
+    },
+    {
+     "name": "State-space memory",
+     "org": "Academic",
+     "modality": "Video / world",
+     "claim": "Adds compact state-space memory to diffusion world models.",
+     "url": "https://arxiv.org/abs/2612.21326"
+    },
+    {
+     "name": "RH-H3 Infinite",
+     "org": "Academic",
+     "modality": "Audio-visual",
+     "claim": "33B DiT streams 10 minutes of synced audio and video on eight RTX 5090s at about real time.",
+     "url": "https://arxiv.org/abs/2612.24571"
+    },
+    {
+     "name": "Phonon small",
+     "org": "Gradium",
+     "modality": "Audio",
+     "claim": "Open-weight English TTS, 4.5M to 13M parameters (11 to 22 MB), with voice cloning. CC BY-NC.",
+     "url": "https://huggingface.co/blog/phonon-small"
+    },
+    {
+     "name": "Swan 1.2",
+     "org": "myjellylabs",
+     "modality": "Audio",
+     "claim": "2.29B multilingual 48 kHz TTS with text-prompted voice design. Apache-2.0.",
+     "url": "https://neyrolearn.cloud/en/news/myjellylabs--swan-1-2/"
+    },
+    {
+     "name": "Neume Singer Flash",
+     "org": "Neume",
+     "modality": "Audio",
+     "claim": "Open singing-voice synthesis from score and lyrics. Non-commercial weights.",
+     "url": "https://www.airadar.tv/ai-radar/oss/zz-oss-2026-12-15-3"
+    },
+    {
+     "name": "4.6M-parameter TTS",
+     "org": "Academic",
+     "modality": "Audio",
+     "claim": "Eight languages on one CPU core at 2.4% mean word error. Code and model released.",
+     "url": "https://arxiv.org/abs/2612.24460"
+    },
+    {
+     "name": "Diffusers.js",
+     "org": "Hugging Face",
+     "modality": "Tooling",
+     "claim": "Local in-browser generation of images, Wan 2.1 video and ACE-Step music with WebGPU.",
+     "url": "https://huggingface.co/blog/diffusersjs"
+    }
+   ],
+   "funding": [
+    {
+     "t": "Luma AI raises $900M",
+     "d": "Led by Humain, with AMD Ventures, a16z, Amplify and Matrix. Funds world-model training. Luma becomes anchor customer of Humain's 2 GW Project Halo cluster.",
+     "why": "Largest US video-lab round in the window.",
+     "conf": "secondary",
+     "links": [
+      [
+       "AK&M",
+       "https://www.akm.ru/eng/news/american-ai-startup-luma-ai-has-raised-900-million-in-a-funding-round/"
+      ]
+     ]
+    },
+    {
+     "t": "Melius: $20M Series A (CRV) and $5M seed (General Catalyst)",
+     "d": "Ex-Ramp founders, now automated marketing images and video. A product layer, not a research lab.",
+     "why": "Shows investor appetite for creative-asset tools.",
+     "conf": "unverified",
+     "links": [
+      [
+       "TechyNews",
+       "https://techynews.lat/article/ex-ramp-engineers-secure-20m-for-creative-ai-platform-melius-AC6Qa6"
+      ]
+     ]
+    },
+    {
+     "t": "Lumier: $4.6M seed",
+     "d": "YC-backed AI video editor that builds each video in editable layers. Led by Version One Ventures.",
+     "why": "Product layer. Low research signal.",
+     "conf": "secondary",
+     "links": [
+      [
+       "Dealroom",
+       "https://dealroom.co/news/181701-lumier-launches-with-4-6m-seed-for-layered-ai-video-editing/"
+      ]
+     ]
+    },
+    {
+     "t": "Meridian Lightyear: 100M yuan seed (Beijing)",
+     "d": "Hillhouse-led. Orca world model pretrained on 125,000 hours of video. Reported success rate is 6% against 5% for pi0.5.",
+     "why": "Belongs in the China and APAC edition.",
+     "conf": "secondary",
+     "links": [
+      [
+       "RobotToday",
+       "https://robottoday.com/industry-briefing/meridian-lightyear-raises-100-million-yuan-seed-round-for-video-trained-orca-world-model/20455"
+      ]
+     ]
+    },
+    {
+     "t": "Immens: undisclosed initial investment",
+     "d": "AI-powered 3D game engine from veterans of Epic, Guerrilla and Apple. Early access targeted for 2027.",
+     "why": "Procedural world generation inside a full engine.",
+     "conf": "secondary",
+     "links": [
+      [
+       "Games Newswire",
+       "https://newswire.games/2026/12/14/immens-ai-game-engine-funding/"
+      ]
+     ]
+    }
+   ],
+   "stealth": "No founding-role postings dated Dec 14 or later were found on the a16z, Conviction, Sequoia or Lightspeed boards. The most recent stealth-lab postings are a New York creativity lab (Dec 10 to 13) and Philolabs (Dec 8).",
+   "caveat": "The search tool used here cannot filter by domain or date, so filtering was done by hand. X posts that appeared only as mirror copies were not used. Genmo, Luma and Fei-Fei Li's X post were not checked against their primary pages.",
+   "date": "2026-12-16"
+  }
+ }
+}
